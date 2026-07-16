@@ -1,0 +1,6 @@
+Nombre Completo: M S C
+Cédula: 140605
+Teléfono: 0975436660
+Correo: msctareas@gmail.com
+Contraseña: MarcosC#140112
+Foto de Cédula: cedulaprueba.png

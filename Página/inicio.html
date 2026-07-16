@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Inicio - Portal Académico</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .home-container {max-width:1100px; margin:0 auto; padding:24px;}
+    .home-grid {
+      display:grid; 
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); 
+      gap:20px;
+    }
+
+    /* Las tarjetas ahora son <a> completas */
+    .home-card {
+      display:block;
+      background:#fff; 
+      border:1px solid #e5e7eb; 
+      border-radius:14px; 
+      padding:32px; 
+      box-shadow:0 6px 14px rgba(0,0,0,.07); 
+      transition:.2s;
+      text-align:center;
+      color:inherit;
+      text-decoration:none;
+    }
+    .home-card:hover {
+      transform:translateY(-6px);
+      text-decoration:none;
+    }
+    .home-card h3 {
+      margin:0 0 12px; 
+      font-size:22px;
+    }
+    .home-card p {
+      margin:0; 
+      color:#6b7280; 
+      font-size:16px;
+    }
+
+    /* Animación fade-in footer */
+    footer {
+      opacity: 0;
+      animation: fadeIn 1.5s ease forwards;
+      animation-delay: 0.3s;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container header-container">
+      <h1>Bienvenido</h1>
+    </div>
+  </header>
+
+  <!-- CONTENIDO -->
+  <main>
+    <div class="container narrow">
+      <section class="anuncios-portal home-container">
+        <h2>Accesos rápidos</h2>
+        <div class="home-grid">
+          <a class="home-card" href="mensajeria.html">
+            <h3>💬 Mensajería</h3>
+            <p>En construcción.</p>
+          </a>
+          <a class="home-card" href="perfil_alumno.html">
+            <h3>👤 Perfil Alumno</h3>
+            <p>Consulta y edita tus datos.</p>
+          </a>
+          <a class="home-card" href="materiales.html">
+            <h3>📚 Materiales de ayuda</h3>
+            <p>Apuntes y recursos.</p>
+          </a>
+          <a class="home-card" href="contacto_ayuda.html">
+            <h3>🆘 Contacto de ayuda</h3>
+            <p>Soporte académico.</p>
+          </a>
+          <a class="home-card" href="calendario.html">
+            <h3>🗓️ Calendarización</h3>
+            <p>Horarios y fechas.</p>
+          </a>
+          <a class="home-card" href="contacto.html">
+            <h3>✉️ Contacto</h3>
+            <p>Envíanos un mensaje.</p>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-container">
+      <p>&copy; <span id="y"></span> Portal Académico. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

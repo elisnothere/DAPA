@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Iniciar Sesión - Portal Académico</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .form-container { padding: 0; }
+    .form-card { display: grid; gap: 16px; }
+    .form-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    .form-row { display: grid; gap: 8px; }
+    .form-row label { font-weight: 600; }
+    .input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: #fff;
+      font: inherit;
+    }
+    .input:focus {
+      outline: none;
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 3px rgba(147,197,253,.35);
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .hint { color: #374151; font-size: .95rem; }
+
+    /* Desktop: contenedor más angosto para legibilidad */
+    @media (min-width: 980px) {
+      .narrow { width: min(520px, 92vw); margin-inline: auto; }
+    }
+
+
+    header h1 a {
+      color: white;          
+      text-decoration: none;  
+      font: inherit;        
+      display: inline-block;  
+      transition: transform 0.2s ease;
+    }
+    header h1 a:hover {
+      animation: bounce 0.6s ease; 
+    }
+    @keyframes bounce {
+      0%   { transform: scale(1); }
+      30%  { transform: scale(1.15); }
+      50%  { transform: scale(0.95); }
+      70%  { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+
+  <header>
+    <div class="container header-container">
+      <h1><a href="index.html">Volver al inicio</a></h1>
+      <nav>
+        <a href="registro.html" class="btn">Registrarse</a>
+        <a href="login.html" class="btn btn-primary attn">Iniciar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+    <div class="container narrow">
+      <section class="anuncios-portal form-container" aria-labelledby="titulo-login">
+        <h2 id="titulo-login">Ingresa a tu cuenta</h2>
+
+        <form id="loginForm" action="validar_login.php" method="POST" novalidate>
+          <div class="anuncio form-card" role="group" aria-labelledby="h3-acceso">
+            <h3 id="h3-acceso">Credenciales</h3>
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="cedulaLogin">Número de cédula</label>
+                <input class="input" type="text" id="cedulaLogin" name="cedulaLogin" required inputmode="numeric" pattern="[0-9.-]{5,}" autocomplete="username" />
+              </div>
+              <div class="form-row">
+                <label for="contrasenaLogin">Contraseña</label>
+                <input class="input" type="password" id="contrasenaLogin" name="contrasenaLogin" required autocomplete="current-password" />
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <span class="hint">¿Olvidaste tu contraseña? <a href="recuperar.html">Recupérala</a></span>
+            <button type="submit" class="btn btn-primary">Ingresar</button>
+          </div>
+        </form>
+
+        <p style="margin-top:14px;">¿Aún no tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+      </section>
+    </div>
+  </main>
+
+
+  <footer>
+    <p>&copy; 2025 Portal Académico. Todos los derechos reservados.</p>
+  </footer>
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('loginForm');
+      form.addEventListener('submit', (e) => {
+        const ced = document.getElementById('cedulaLogin');
+        const pass = document.getElementById('contrasenaLogin');
+
+ 
+        if (ced.value.trim() === '' || pass.value.trim() === '') {
+          alert('Completa ambos campos.');
+          e.preventDefault();
+          return;
+        }
+        if (!ced.checkValidity()) {
+          alert('Ingresa un número de cédula válido.');
+          e.preventDefault();
+          return;
+        }
+      });
+
+  
+      form.querySelectorAll('input[required]').forEach(input => {
+        input.addEventListener('blur', () => {
+          if (!input.checkValidity()) input.setAttribute('aria-invalid', 'true');
+          else input.removeAttribute('aria-invalid');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

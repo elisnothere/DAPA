@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Registro - Portal Académico</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+
+    .form-container { padding: 0; }
+    .form-card { display: grid; gap: 16px; }
+    .form-grid {
+      display: grid;
+      gap: 14px;
+      grid-template-columns: 1fr; 
+    }
+    .form-row { display: grid; gap: 8px; }
+    .form-row label { font-weight: 600; }
+    .input, .file {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: #fff;
+      font: inherit;
+    }
+    .file {
+      border-style: dashed;
+      background: #f8fafc;
+    }
+    .help {
+      color: #374151;
+      font-size: .95rem;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+
+  
+    @media (min-width: 640px) {
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      /* Fuerza campo grande a ocupar toda la fila cuando sea necesario */
+      .span-2 { grid-column: 1 / -1; }
+    }
+
+
+    @media (min-width: 980px) {
+      .narrow { width: min(720px, 92vw); margin-inline: auto; }
+    }
+
+ 
+    .input:focus, .file:focus {
+      outline: none;
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 3px rgba(147,197,253,.35);
+    }
+
+
+    header h1 a {
+      color: white;              
+      text-decoration: none;     
+      font: inherit;             
+      display: inline-block;     
+      transition: transform 0.2s ease;
+    }
+
+    header h1 a:hover {
+      animation: bounce 0.6s ease; 
+    }
+
+    @keyframes bounce {
+      0%   { transform: scale(1); }
+      30%  { transform: scale(1.15); }
+      50%  { transform: scale(0.95); }
+      70%  { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <header>
+    <div class="container header-container">
+      <h1><a href="index.html">Volver al inicio</a></h1>
+      <nav>
+        <a href="login.html" class="btn">Iniciar sesión</a>
+        <a href="registro.html" class="btn btn-primary attn">Registrarse</a>
+      </nav>
+    </div>
+  </header>
+
+  
+  <main>
+    <div class="container narrow">
+      <section class="anuncios-portal form-container" aria-labelledby="titulo-registro">
+        <h2 id="titulo-registro">Regístrate y crea tu perfil de estudiante</h2>
+
+        <form id="registroForm" action="procesar_registro.php" method="POST" enctype="multipart/form-data" novalidate>
+      
+          <div class="anuncio form-card" role="group" aria-labelledby="h3-personales">
+            <h3 id="h3-personales">Datos personales</h3>
+            <div class="form-grid">
+              <div class="form-row span-2">
+                <label for="nombreCompleto">Nombre completo</label>
+                <input class="input" type="text" id="nombreCompleto" name="nombreCompleto" required autocomplete="name" />
+              </div>
+              <div class="form-row">
+                <label for="cedula">Número de cédula</label>
+                <input class="input" type="text" id="cedula" name="cedula" inputmode="numeric" pattern="[0-9.-]{5,}" required />
+              </div>
+              <div class="form-row">
+                <label for="telefono">Número de teléfono</label>
+                <input class="input" type="tel" id="telefono" name="telefono" autocomplete="tel" required />
+              </div>
+            </div>
+          </div>
+
+      
+          <div class="anuncio form-card" role="group" aria-labelledby="h3-acceso">
+            <h3 id="h3-acceso">Acceso a tu cuenta</h3>
+            <div class="form-grid">
+              <div class="form-row span-2">
+                <label for="correo">Correo electrónico</label>
+                <input class="input" type="email" id="correo" name="correo" required autocomplete="email" />
+              </div>
+              <div class="form-row">
+                <label for="contrasena">Contraseña</label>
+                <input class="input" type="password" id="contrasena" name="contrasena" required autocomplete="new-password" minlength="8" />
+              </div>
+              <div class="form-row">
+                <label for="confirmarContrasena">Confirmar contraseña</label>
+                <input class="input" type="password" id="confirmarContrasena" name="confirmarContrasena" required autocomplete="new-password" minlength="8" />
+              </div>
+            </div>
+          </div>
+
+         
+          <div class="anuncio form-card" role="group" aria-labelledby="h3-verificacion">
+            <h3 id="h3-verificacion">Verificación de identidad</h3>
+            <div class="form-grid">
+              <div class="form-row span-2">
+                <label for="cedulaFoto">Foto de tu cédula de identidad</label>
+                <input class="file" type="file" id="cedulaFoto" name="cedulaFoto" accept="image/*" required />
+                <small class="help">Se usará únicamente para verificar tu identidad. Tamaño máx. recomendado: 5&nbsp;MB.</small>
+              </div>
+            </div>
+          </div>
+
+       
+          <div class="actions">
+            <a href="login.html" class="btn">Ya tengo cuenta</a>
+            <button type="submit" class="btn btn-primary">Registrarme</button>
+          </div>
+        </form>
+
+        <p style="margin-top:14px;">¿Problemas para registrarte? <a href="mailto:soporte@tudominio.edu">Contacta soporte</a></p>
+      </section>
+    </div>
+  </main>
+
+
+  <footer>
+    <p>&copy; 2025 Portal Académico. Todos los derechos reservados.</p>
+  </footer>
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('registroForm');
+
+      form.addEventListener('submit', (e) => {
+        const pass = document.getElementById('contrasena').value.trim();
+        const pass2 = document.getElementById('confirmarContrasena').value.trim();
+        const email = document.getElementById('correo');
+
+       
+        if (pass !== pass2) {
+          alert('Las contraseñas no coinciden.');
+          e.preventDefault();
+          return;
+        }
+        if (pass.length < 8) {
+          alert('La contraseña debe tener al menos 8 caracteres.');
+          e.preventDefault();
+          return;
+        }
+     
+        if (email.value.includes(' ')) {
+          alert('El correo no debe contener espacios.');
+          e.preventDefault();
+        }
+      });
+
+      
+      form.querySelectorAll('input[required]').forEach(input => {
+        input.addEventListener('blur', () => {
+          if (!input.checkValidity()) input.setAttribute('aria-invalid', 'true');
+          else input.removeAttribute('aria-invalid');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

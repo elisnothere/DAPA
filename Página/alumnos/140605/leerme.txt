@@ -1,0 +1,63 @@
+codigo antes de base de datos para "procesar alumno.php" este codigo crea una carpeta entre los archivos del servidor local con los datos de los alumnos en vez de llevar a un MySQL
+<?php
+// Desactivar temporalmente los informes de error para la demostración
+error_reporting(0);
+ini_set('display_errors', 0);
+
+$directorio_alumnos = 'alumnos/';
+
+if (!is_dir($directorio_alumnos)) {
+    mkdir($directorio_alumnos, 0777, true);
+}
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $nombre = $_POST['nombreCompleto'] ?? '';
+    $cedula = $_POST['cedula'] ?? '';
+    $telefono = $_POST['telefono'] ?? '';
+    $correo = $_POST['correo'] ?? '';
+    $contrasena = $_POST['contrasena'] ?? '';
+
+    if (empty($cedula) || !isset($_FILES['cedulaFoto'])) {
+        header('Location: registro.html?error=Faltan_datos_obligatorios.');
+        exit;
+    }
+
+    $directorio_alumno = $directorio_alumnos . $cedula . '/';
+
+    if (is_dir($directorio_alumno)) {
+        header('Location: registro.html?error=Cedula_ya_registrada.');
+        exit;
+    }
+
+    if (!mkdir($directorio_alumno, 0777, true)) {
+        header('Location: registro.html?error=Error_al_crear_directorio.');
+        exit;
+    }
+
+    $nombre_foto = basename($_FILES['cedulaFoto']['name']);
+    $ruta_foto = $directorio_alumno . $nombre_foto;
+
+    if (!move_uploaded_file($_FILES['cedulaFoto']['tmp_name'], $ruta_foto)) {
+        rmdir($directorio_alumno);
+        header('Location: registro.html?error=Error_al_subir_foto.');
+        exit;
+    }
+
+    $datos_alumno = "Nombre Completo: " . $nombre . "\n";
+    $datos_alumno .= "Cédula: " . $cedula . "\n";
+    $datos_alumno .= "Teléfono: " . $telefono . "\n";
+    $datos_alumno .= "Correo: " . $correo . "\n";
+    $datos_alumno .= "Contraseña: " . $contrasena . "\n";
+    $datos_alumno .= "Foto de Cédula: " . $nombre_foto . "\n";
+
+    $archivo_datos = $directorio_alumno . 'datos_alumno.txt';
+    file_put_contents($archivo_datos, $datos_alumno);
+
+    header('Location: registro_exito.html'); // Redirige a una página de éxito
+    exit;
+
+} else {
+    header('Location: registro.html?error=Metodo_no_valido.');
+    exit;
+}
+?>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Enviar Correo - Portal Académico</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    .form-container { padding: 0; }
+    .form-card { display: grid; gap: 16px; }
+    .form-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    .form-row { display: grid; gap: 8px; }
+    .form-row label { font-weight: 600; }
+
+    .input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: #fff;
+      font: inherit;
+      color: #111827;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: #93c5fd;
+      box-shadow: 0 0 0 3px rgba(147,197,253,.35);
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+    }
+    .hint { color: #374151; font-size: .95rem; }
+
+
+    @media (min-width: 980px) {
+      .narrow { width: min(720px, 92vw); margin-inline: auto; }
+    }
+
+   
+    header h1 a {
+      color: white;
+      text-decoration: none;
+      font: inherit;
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+    header h1 a:hover {
+      animation: bounce 0.6s ease;
+    }
+    @keyframes bounce {
+      0%   { transform: scale(1); }
+      30%  { transform: scale(1.15); }
+      50%  { transform: scale(0.95); }
+      70%  { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+
+    .card{
+      background:#fff;
+      border:1px solid #e5e7eb;
+      border-radius:14px;
+      box-shadow:0 6px 14px rgba(0,0,0,.07);
+      padding:18px;
+    }
+
+    .chips{ display:flex; gap:8px; flex-wrap:wrap; }
+    .chip{
+      padding:8px 10px; border-radius:999px; font-size:.9rem; border:1px solid #e5e7eb;
+      background:#fff; cursor:pointer; user-select:none;
+    }
+    .chip:hover{ box-shadow:0 0 0 3px rgba(147,197,253,.25); }
+
+    
+    .toast{
+      position: fixed; inset: auto 16px 16px auto;
+      background:#111827; color:white; padding:12px 14px; border-radius:12px;
+      box-shadow: 0 10px 25px rgba(2,6,23,.22);
+      display:none; z-index:50; max-width:min(92vw, 420px);
+    }
+    .toast.show{ display:block; animation: slideIn .18s ease; }
+    @keyframes slideIn { from { transform: translateY(8px); opacity:.2 } to { transform:none; opacity:1 } }
+
+
+    @media (min-width: 768px) {
+      .form-grid.two-cols {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+ 
+  <header>
+    <div class="container header-container">
+      <h1><a href="inicio.html">Volver al inicio</a></h1>
+    </div>
+  </header>
+
+  
+  <main>
+    <div class="container narrow">
+      <section class="anuncios-portal form-container" aria-labelledby="titulo-envio">
+        <h2 id="titulo-envio">Enviar correo</h2>
+
+        <form id="mailForm" class="card form-card" action="send_email.php" method="POST" enctype="multipart/form-data" novalidate>
+          
+       
+          <div class="form-grid two-cols">
+            <div class="form-row">
+              <label for="fromName">Tu nombre</label>
+              <input class="input" type="text" id="fromName" name="fromName" placeholder="Ej.: Prof. Ginette" required>
+            </div>
+            <div class="form-row">
+              <label for="fromEmail">Tu correo</label>
+              <input class="input" type="email" id="fromEmail" name="fromEmail" placeholder="tucorreo@colegio.edu.py" required autocomplete="email">
+            </div>
+          </div>
+
+   
+          <div class="form-grid two-cols">
+            <div class="form-row">
+              <label for="toEmail">Para (desde base de datos)</label>
+              <select id="toEmail" name="toEmail" class="input" required>
+                <option value="" disabled selected>Cargando destinatarios…</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="subject">Asunto</label>
+              <input class="input" type="text" id="subject" name="subject" placeholder="Asunto del mensaje" required>
+            </div>
+          </div>
+
+    
+          <div class="form-row">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" placeholder="Escribe tu mensaje…" required></textarea>
+            <div class="actions" style="justify-content: space-between;">
+              <div class="chips" aria-label="Plantillas rápidas">
+                <span class="chip" data-tpl="¡Muy buenos días! Adjunto el material solicitado. Quedo atenta a cualquier consulta.">Saludo Mañana</span>
+                <span class="chip" data-tpl="¡Muy buenas tardes! Comparto las tareas de la clase de hoy.">Saludo Tarde</span>
+                <span class="chip" data-tpl="Gracias por su atención. ¡Excelente resto de semana!">Cierre</span>
+              </div>
+              <small id="charCount" class="hint">0 caracteres</small>
+            </div>
+          </div>
+
+      
+          <div class="form-grid two-cols">
+            <div class="form-row">
+              <label for="ccEmail">CC (opcional)</label>
+              <input class="input" type="email" id="ccEmail" name="ccEmail" placeholder="copias@dominio.com">
+            </div>
+            <div class="form-row">
+              <label for="bccEmail">CCO (opcional)</label>
+              <input class="input" type="email" id="bccEmail" name="bccEmail" placeholder="ocultas@dominio.com">
+            </div>
+          </div>
+
+      
+          <div class="form-row">
+            <label for="attachment">Adjunto (opcional)</label>
+            <input class="input" type="file" id="attachment" name="attachment" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.txt">
+            <small class="hint">Tamaño recomendado &lt; 10 MB.</small>
+          </div>
+
+          <div class="actions">
+            <span class="hint">Revisa el destinatario antes de enviar ✨</span>
+            <button id="sendBtn" type="submit" class="btn btn-primary">Enviar</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+
+  <footer>
+    <p>&copy; 2025 Portal Académico. Todos los derechos reservados.</p>
+  </footer>
+
+  
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const $  = (q, c=document) => c.querySelector(q);
+    const $$ = (q, c=document) => [...c.querySelectorAll(q)];
+
+ 
+    async function loadRecipients(){
+      const sel = $('#toEmail');
+      try{
+        const res = await fetch('recipients.php');
+        const data = await res.json();
+        sel.innerHTML = '<option value="" disabled selected>Selecciona un destinatario…</option>';
+        (data?.recipients || []).forEach(r=>{
+          const opt = document.createElement('option');
+          opt.value = r.email;
+          opt.textContent = `${r.nombre} — ${r.email}`;
+          sel.appendChild(opt);
+        });
+        if(!data?.recipients?.length){
+          sel.innerHTML = '<option value="" disabled selected>No hay destinatarios en la base de datos</option>';
+        }
+      }catch(e){
+        sel.innerHTML = '<option value="" disabled selected>Error al cargar destinatarios</option>';
+        toast('No se pudieron cargar los destinatarios.', false);
+      }
+    }
+    loadRecipients();
+
+  
+    $$('.chip').forEach(chip=>{
+      chip.addEventListener('click', ()=>{
+        const t = $('#message');
+        const tpl = chip.getAttribute('data-tpl') || '';
+        const sep = t.value && !t.value.endsWith('\n') ? '\n' : '';
+        t.value = t.value + sep + tpl;
+        t.dispatchEvent(new Event('input'));
+        t.focus();
+      });
+    });
+
+
+    const msg = $('#message'), counter = $('#charCount');
+    msg.addEventListener('input', ()=> counter.textContent = msg.value.length + ' caracteres');
+    msg.dispatchEvent(new Event('input'));
+
+
+    $$('#mailForm input[required], #mailForm textarea[required], #mailForm select[required]').forEach(el=>{
+      el.addEventListener('blur', ()=>{
+        if(!el.checkValidity()) el.setAttribute('aria-invalid','true');
+        else el.removeAttribute('aria-invalid');
+      })
+    });
+
+
+    const toast = (text, ok=true) => {
+      const t = $('#toast');
+      t.textContent = text;
+      t.style.background = ok ? '#065f46' : '#7f1d1d';
+      t.classList.add('show');
+      setTimeout(()=> t.classList.remove('show'), 3600);
+    };
+
+ 
+    const form = $('#mailForm');
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      if(!form.checkValidity()){
+        toast('Revisa los campos obligatorios.', false);
+        form.reportValidity?.();
+        return;
+      }
+      try{
+        const fd = new FormData(form);
+        const res = await fetch(form.action, { method:'POST', body: fd });
+        const data = await res.json().catch(()=> ({}));
+        if(!res.ok || !data.success){
+          throw new Error(data.message || 'No se pudo enviar el correo.');
+        }
+        toast('¡Correo enviado con éxito! ✉️');
+        form.reset();
+        msg.dispatchEvent(new Event('input'));
+      }catch(err){
+        toast(err.message || 'Error de red o del servidor.', false);
+      }
+    });
+  </script>
+</body>
+</html>
